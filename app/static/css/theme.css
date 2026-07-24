@@ -1,0 +1,136 @@
+/* 一亩通 · 生态溯源主题
+ * 清新自然 / 生态感配色, 集中用 CSS 变量维护, 方便后续调整。
+ * 仅补充 Bootstrap, 不改动其结构; 溯源页 (trace) 为重点优化对象。
+ */
+:root {
+  --ymt-green: #2f9e6f;        /* 主色: 叶绿 */
+  --ymt-green-dark: #1f7a52;   /* 深绿: 悬停/强调 */
+  --ymt-aqua: #4bb6b0;         /* 辅色: 水蓝 */
+  --ymt-leaf-light: #eaf6ef;   /* 浅绿底 */
+  --ymt-bg: #f3f8f4;           /* 页面背景 */
+  --ymt-ink: #1f2d28;          /* 主文字 */
+  --ymt-muted: #6b7c74;        /* 次要文字 */
+  --ymt-line: #e2ece6;         /* 分隔线 */
+  --ymt-radius: 16px;
+
+  /* 复用到 Bootstrap 语义色 (bg-primary 等基于 rgb 变量) */
+  --bs-primary-rgb: 47, 158, 111;
+}
+
+body {
+  background-color: var(--ymt-bg);
+  color: var(--ymt-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar.bg-primary {
+  background: linear-gradient(90deg, var(--ymt-green-dark), var(--ymt-green) 55%, var(--ymt-aqua)) !important;
+  box-shadow: 0 2px 12px rgba(31, 122, 82, 0.18);
+}
+.navbar-brand { font-weight: 700; letter-spacing: .5px; }
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--ymt-green);
+  --bs-btn-border-color: var(--ymt-green);
+  --bs-btn-hover-bg: var(--ymt-green-dark);
+  --bs-btn-hover-border-color: var(--ymt-green-dark);
+  --bs-btn-active-bg: var(--ymt-green-dark);
+  --bs-btn-active-border-color: var(--ymt-green-dark);
+}
+
+/* ---------- 页脚 ---------- */
+footer { border-top: 1px solid var(--ymt-line); margin-top: 2rem; }
+
+/* ========== 溯源页专属 ========== */
+/* Hero 头部: 生态渐变 + 叶脉纹理感 */
+.trace-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ymt-radius);
+  padding: 2rem 1.75rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--ymt-green-dark), var(--ymt-green) 60%, var(--ymt-aqua));
+}
+.trace-hero::after {
+  content: "";
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle at center, rgba(255,255,255,.18), transparent 70%);
+  pointer-events: none;
+}
+.trace-hero .trace-title { font-size: 1.6rem; font-weight: 700; margin-bottom: .35rem; }
+.trace-hero .trace-batch { font-size: .9rem; opacity: .92; }
+.trace-hero .trace-batch code {
+  color: #fff; background: rgba(255,255,255,.18);
+  padding: .1rem .5rem; border-radius: 6px;
+}
+.trace-hero .brand-tag {
+  display: inline-flex; align-items: center; gap: .35rem;
+  background: rgba(255,255,255,.16); backdrop-filter: blur(2px);
+  padding: .25rem .7rem; border-radius: 999px;
+  font-size: .8rem; margin-bottom: .8rem;
+}
+
+/* 信任徽章 */
+.trust-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 1.4rem; }
+.trust-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: var(--ymt-leaf-light); color: var(--ymt-green-dark);
+  border: 1px solid var(--ymt-line);
+  padding: .5rem .9rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 600;
+}
+.trust-badge svg { width: 18px; height: 18px; }
+
+/* 图片画廊 */
+.trace-gallery img {
+  width: 100%; height: 200px; object-fit: cover;
+  border-radius: var(--ymt-radius);
+  box-shadow: 0 6px 18px rgba(31, 45, 40, 0.10);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.trace-gallery img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(31, 45, 40, 0.16);
+}
+
+/* 信息卡片 */
+.eco-card {
+  border: 1px solid var(--ymt-line);
+  border-radius: var(--ymt-radius);
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(31, 45, 40, 0.05);
+  overflow: hidden;
+}
+.eco-card__head {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .9rem 1.25rem;
+  font-weight: 700; color: var(--ymt-green-dark);
+  background: var(--ymt-leaf-light);
+  border-bottom: 1px solid var(--ymt-line);
+}
+.eco-card__head svg { width: 20px; height: 20px; }
+.eco-card__body { padding: 1.1rem 1.25rem; }
+
+/* 信息行: 图标 + 标签 + 值 */
+.info-grid { display: grid; grid-template-columns: 1fr; gap: .2rem; }
+@media (min-width: 576px) { .info-grid { grid-template-columns: 1fr 1fr; gap: .2rem 2rem; } }
+.info-row {
+  display: flex; align-items: baseline; gap: .6rem;
+  padding: .7rem 0; border-bottom: 1px dashed var(--ymt-line);
+}
+.info-row .info-label {
+  color: var(--ymt-muted); font-size: .85rem;
+  min-width: 5.5rem; flex-shrink: 0;
+}
+.info-row .info-value { color: var(--ymt-ink); font-weight: 600; }
+.info-row .info-value.is-empty { color: var(--ymt-muted); font-weight: 400; }
+
+/* 质检图片 */
+.inspection-img {
+  width: 100%; border-radius: var(--ymt-radius);
+  border: 1px solid var(--ymt-line);
+}

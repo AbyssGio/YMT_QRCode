@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-4 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-3">
+    <h1 class="display-6 fw-bold">鱼类商品溯源系统</h1>
+    <p class="col-md-10 fs-6 text-muted">
+      输入产品包装上的批次号即可查询该批次鱼类的溯源信息。
+    </p>
+    <form class="row g-2" method="get" action="{{ url_for('public.lookup') }}">
+      <div class="col-auto flex-grow-1" style="max-width:360px;">
+        <input type="text" name="batch_no" class="form-control"
+               placeholder="请输入批次号, 如 20260101-001" required>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">查询溯源</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

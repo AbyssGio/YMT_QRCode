@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# 生态感 Hero 头部: 品牌标签 + 商品名 + 批次号 #}
+<div class="trace-hero mb-4">
+  <span class="brand-tag">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+    </svg>
+    {{ brand_name }} · 品质溯源
+  </span>
+  <div class="trace-title">{{ product.product_name }}</div>
+  <div class="trace-batch">批次号 <code>{{ product.batch_no }}</code></div>
+</div>
+
+{# 信任徽章 #}
+<div class="trust-badges">
+  <span class="trust-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+    </svg>
+    {{ product.farming_method or '生态' }}养殖
+  </span>
+  <span class="trust-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      <path d="m9 11 3 3L22 4"/>
+    </svg>
+    全程可溯源
+  </span>
+  <span class="trust-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/>
+    </svg>
+    品质保障
+  </span>
+</div>
+
+{# 商品图片画廊 #}
+{% if image_urls %}
+<div class="row g-3 mb-4 trace-gallery">
+  {% for url in image_urls %}
+  <div class="col-6 col-md-3">
+    <img src="{{ url }}" alt="{{ product.product_name }}">
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{# 基本信息卡片 #}
+<div class="eco-card mb-4">
+  <div class="eco-card__head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+    </svg>
+    基本信息
+  </div>
+  <div class="eco-card__body">
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-label">鱼种</span>
+        <span class="info-value {{ 'is-empty' if not product.species }}">{{ product.species or '暂无' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">养殖方式</span>
+        <span class="info-value {{ 'is-empty' if not product.farming_method }}">{{ product.farming_method or '暂无' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">产地</span>
+        <span class="info-value {{ 'is-empty' if not product.origin }}">{{ product.origin or '暂无' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">生长周期</span>
+        <span class="info-value {{ 'is-empty' if not product.growth_cycle }}">{{ product.growth_cycle or '暂无' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">基地地址</span>
+        <span class="info-value {{ 'is-empty' if not product.farm }}">{{ product.farm or '暂无' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">重量</span>
+        <span class="info-value">以商家称重为准</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# 质检信息 #}
+{% if inspection_image_url %}
+<div class="eco-card mb-4">
+  <div class="eco-card__head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 12l2 2 4-4"/>
+      <path d="M21 12c-1 0-3-1-3-3s2-3 3-3-1-2-3-2-3 2-3 3-2-1-3-1-2 2-2 3 2 2 2 3-1 3 1 3 2-2 3-2 2 2 3 2 2-2 2-3-1-3-1-3Z"/>
+    </svg>
+    质检信息
+  </div>
+  <div class="eco-card__body">
+    <img src="{{ inspection_image_url }}" alt="质检图片" class="inspection-img">
+  </div>
+</div>
+{% endif %}
+
+<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('public.index') }}">← 返回首页</a>
+{% endblock %}
