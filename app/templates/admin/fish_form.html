@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">{{ title }}</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.fish_list') }}">返回列表</a>
+</div>
+
+{% if product %}
+<div class="card mb-4">
+  <div class="card-header">溯源二维码</div>
+  <div class="card-body d-flex flex-wrap align-items-center gap-3">
+    <img src="{{ url_for('admin.fish_qrcode', product_id=product.id) }}" alt="二维码"
+         class="border rounded" style="width:160px;height:160px;">
+    <div>
+      <p class="mb-1 text-muted small">扫码或访问以下链接可查看该批次公开溯源页:</p>
+      <p class="mb-2"><code>{{ url_for('public.trace', product_id=product.id, _external=True) }}</code></p>
+      <a class="btn btn-sm btn-outline-dark"
+         href="{{ url_for('admin.fish_qrcode', product_id=product.id) }}"
+         download="qrcode-{{ product.batch_no }}.png">下载二维码</a>
+      <a class="btn btn-sm btn-outline-secondary" target="_blank"
+         href="{{ url_for('public.trace', product_id=product.id) }}">打开溯源页</a>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<form method="post"
+      action="{{ url_for('admin.fish_edit', product_id=product.id) if product else url_for('admin.fish_new') }}">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">品名 <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" name="product_name" required
+             value="{{ form.product_name }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">批次号 <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" name="batch_no" required
+             value="{{ form.batch_no }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">鱼种</label>
+      <input type="text" class="form-control" name="species" value="{{ form.species }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">养殖方式</label>
+      <select class="form-select" name="farming_method">
+        <option value="">(未选择)</option>
+        {% for opt in farming_methods %}
+        <option value="{{ opt }}" {{ 'selected' if opt == form.farming_method else '' }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">产地</label>
+      <select class="form-select" name="origin">
+        <option value="">(未选择)</option>
+        {% for opt in provinces %}
+        <option value="{{ opt }}" {{ 'selected' if opt == form.origin else '' }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">基地地址</label>
+      <select class="form-select" name="farm">
+        <option value="">(未选择)</option>
+        {% for opt in bases %}
+        <option value="{{ opt }}" {{ 'selected' if opt == form.farm else '' }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">鱼种生长周期</label>
+      <select class="form-select" name="growth_cycle">
+        <option value="">(未选择)</option>
+        {% for opt in growth_cycles %}
+        <option value="{{ opt }}" {{ 'selected' if opt == form.growth_cycle else '' }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-12"><hr></div>
+
+    {% set inspection_prefix = url_for('static', filename='inspection/') %}
+    <div class="col-md-6">
+      <label class="form-label">质检图片</label>
+      <select class="form-select" name="inspection_image"
+              onchange="var p=document.getElementById('inspection_preview'); if(p){ p.src = this.value ? ('{{ inspection_prefix }}' + this.value) : ''; p.style.display = this.value ? 'inline' : 'none'; }">
+        <option value="">(不使用图片)</option>
+        {% for img in inspection_images %}
+        <option value="{{ img.name }}" {{ 'selected' if img.name == form.inspection_image else '' }}>{{ img.label }}</option>
+        {% endfor %}
+      </select>
+      <div class="form-text">图片来自 app/static/inspection/ 预置图库, 新增图片放入该目录即可。</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label d-block">质检图片预览</label>
+      <img id="inspection_preview" class="img-thumbnail"
+           style="height:120px;object-fit:cover;{{ '' if form.inspection_image else 'display:none;' }}"
+           src="{{ (inspection_prefix ~ form.inspection_image) if form.inspection_image else '' }}" alt="质检预览">
+    </div>
+
+    <div class="col-12"><hr></div>
+
+    {% set species_prefix = url_for('static', filename='species/') %}
+    <div class="col-md-6">
+      <label class="form-label">鱼种图片</label>
+      <select class="form-select" name="species_image"
+              onchange="var p=document.getElementById('species_preview'); if(p){ p.src = this.value ? ('{{ species_prefix }}' + this.value) : ''; p.style.display = this.value ? 'inline' : 'none'; }">
+        <option value="">(不使用图片)</option>
+        {% for img in species_images %}
+        <option value="{{ img.name }}" {{ 'selected' if img.name == form.species_image else '' }}>{{ img.label }}</option>
+        {% endfor %}
+      </select>
+      <div class="form-text">图片来自 app/static/species/ 预置图库, 新增图片放入该目录即可。</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label d-block">预览</label>
+      <img id="species_preview" class="img-thumbnail"
+           style="height:120px;object-fit:cover;{{ '' if form.species_image else 'display:none;' }}"
+           src="{{ (species_prefix ~ form.species_image) if form.species_image else '' }}" alt="预览">
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">保存</button>
+    <a class="btn btn-link" href="{{ url_for('admin.fish_list') }}">取消</a>
+  </div>
+</form>
+{% endblock %}
