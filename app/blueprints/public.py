@@ -47,7 +47,7 @@ def trace(product_id: str):
     image_urls = species_image_urls(product.images or [])
     inspection_urls = inspection_image_urls([product.inspection_image])
     return render_template(
-        "public/trace.html",
+        "guest/trace.html",
         title=f"溯源 · {product.product_name}",
         product=product,
         image_urls=image_urls,
