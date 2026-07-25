@@ -36,3 +36,4 @@ app/static/uploads/
 .idea/
 .DS_Store
 Thumbs.db
+screenshot_*.png
